@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d141c;
+  --color-surface: #17212b;
+  --color-surface-2: #202d39;
+  --color-line: #293846;
+  --color-fg: #f2f6f8;
+  --color-muted: #a4b2bf;
+  --color-faint: #718291;
+  --color-accent: #21c5d8;
+  --color-accent-ink: #07191e;
+  --color-live: #ef4d5a;
+  --color-win: #65d6a3;
+  --font-display: "Tajawal", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    height: 2px;
+    background: var(--color-accent);
+    pointer-events: none;
+  }
+  ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+.stad-live-dot { animation: stad-pulse 1.4s ease-in-out infinite; }
+@keyframes stad-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.match-card { transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.match-card:hover { border-color: #3b5668; background: #1b2935; }
+@media (prefers-reduced-motion: reduce) {
+  .stad-live-dot, .match-card { animation: none; transition: none; }
+}
